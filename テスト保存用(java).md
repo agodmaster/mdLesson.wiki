@@ -54,3 +54,23 @@
 #答え !(i==0)
 ```
 >解説 比較対象の先頭に!付けることでそれの反対の意味になる　別の書き方もあるが分かりづらい *i!=0*
+
+### 問3.以下のソースコードを実行後、コンソール画面に何が表示されるか答えなさい
+
+```java
+public class Test{                                            
+    public static void main(String[] args){
+        int score=72;
+ 
+        if(score>60){
+            System.out.println("可");
+        }else if(score>70){
+            System.out.println("良");
+        }else if(score>80){
+            System.out.println("優");
+        }else{
+            System.out.println("不可");
+        }   
+    }   
+}
+```
