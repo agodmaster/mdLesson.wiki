@@ -74,3 +74,7 @@ public class Test{
     }   
 }
 ```
+```md
+#答えは 可
+```
+>解説 if文は上がtrueなら下を見ない
