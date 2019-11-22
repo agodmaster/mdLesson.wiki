@@ -32,3 +32,4 @@ public class Test{
     }  
 }   
 ```
+>解説 数値がiよりjが大きかったら
