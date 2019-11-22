@@ -78,3 +78,82 @@ public class Test{
 #答えは 可
 ```
 >解説 if文は上がtrueなら下を見ない
+
+### 問4.以下のソースコードを実行した時の結果を選択肢から選びなさい
+```java
+public class Test{
+    public static void main(String[] args){
+        int status = 1;
+        String statusMsg;
+        switch(status){
+            case 0:
+                statusMsg = "正常";
+            case 1:
+                statusMsg = "毒";
+            case 2:
+                statusMsg = "麻痺";
+            case 3:
+                statusMsg = "睡眠";
+        }   
+        System.out.println("今の状態は"+statusMsg+"です。");
+    }
+}
+```
+* 選択肢
+> ア：今の状態は毒です。と表示される<br>
+> イ:今の状態は正常毒麻痺睡眠です。と表示される<br>
+> ウ:今の状態は毒麻痺睡眠です。と表示される<br>
+> エ:コンパイルエラーになる<br>
+```md
+#答え エ
+```
+>解説　string型が初期化されてないとコンパイル君が可能性が確実性に欠けると判断しエラーを起こす。対策は以下の通りである。<br>
+>1.初期化しておく(答えは　今の状態は睡眠です。に変わる)
+```java
+String statusMsg="";
+```
+>2.もしくはdefault区を使用する(答えは 今の状態はです。に変わる)
+```java
+switch(status){
+    case 0:
+         statusMsg = "正常";
+    case 1:
+        statusMsg = "毒";
+    case 2:
+        statusMsg = "麻痺";                       
+    case 3:
+        statusMsg = "睡眠";
+    default:
+        statusMsg ="";
+}
+```
+### 問5.以下は3桁の数（１００〜９９９)を乱数で繰り返し生成し、777が出るまでの回数を求めるプログラムである。空欄を産めよ
+```java
+public class Test{                                            
+    public static void main(String[] args){
+        ① int TARGET = 777;               
+        int count = 0;                    
+        while(②){                        
+            count++;                      
+            int num = new java.util.③().nextInt(④)+⑤:
+            if(num ==TARGET){⑥;}         
+        }                                 
+        System.out.println(TARGET+"は"+count+"回目に出ました");
+    }                                     
+}     
+```
+```java
+#答えは
+public class Test{                                            
+    public static void main(String[] args){
+        final int TARGET = 777;
+        int count = 0;
+        while(true){
+            count++;
+            int num = new java.util.Random().nextInt(900)+100;
+　　　　　　  if(num ==TARGET){break;}
+        }       
+        System.out.println(TARGET+"は"+count+"回目に出ました");
+    }
+}
+```
